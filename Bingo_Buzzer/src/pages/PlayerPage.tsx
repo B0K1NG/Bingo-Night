@@ -12,7 +12,7 @@ export default function PlayerPage() {
   const params = new URLSearchParams(window.location.search);
   const room = params.get('room') || '';
 
-  const emojis = ['🤣','🥳','😡','💋','💃','🕺🏼', '🔥', '🎉', '❤️', '🍾'];
+  const emojis = ['🎅', '🤶', '🎄', '🎁', '❄️', '⛄', '🦌', '🔔', '⭐', '🍪'];
 
   const [playerName, setPlayerName] = useState('');
   const [joinedPlayer, setJoinedPlayer] = useState<Player | null>(null);
@@ -87,35 +87,40 @@ export default function PlayerPage() {
 
   return (
     <div className="player">
-
       <div className="player__container">
-
-        <h2 className="player__title">
-          {joinedPlayer.emoji} {joinedPlayer.name}
-        </h2>
+        <header className="player__header">
+          <span className="player__header-emoji">{joinedPlayer.emoji}</span>
+          <div>
+            <span className="eyebrow">Jūsų komanda</span>
+            <h2 className="player__title">{joinedPlayer.name}</h2>
+          </div>
+        </header>
 
         <div className="player__buzz">
           <button
             onClick={handleBuzz}
             disabled={hasBuzzed}
           >
-            {hasBuzzed ? 'BINGO!' : 'BINGO!'}
+            <span>{hasBuzzed ? 'ŠAUKTA!' : 'BINGO!'}</span>
+            <small>{hasBuzzed ? 'Rezultatai priimti' : 'Paspauskite šviesiai'}</small>
           </button>
         </div>
 
-        <div className="player__reactions">
-          {emojis.slice(0, 9).map((emoji) => (
-            <button
-              key={emoji}
-              onClick={() => handleReaction(emoji)}
-            >
-              {emoji}
-            </button>
-          ))}
+        <div className="player__reaction-panel">
+          <span className="eyebrow">Reakcijos</span>
+          <div className="player__reactions">
+            {emojis.slice(0, 9).map((emoji) => (
+              <button
+                key={emoji}
+                onClick={() => handleReaction(emoji)}
+                aria-label={`Siųsti reakciją ${emoji}`}
+              >
+                {emoji}
+              </button>
+            ))}
+          </div>
         </div>
-
       </div>
-
     </div>
   )
 }
