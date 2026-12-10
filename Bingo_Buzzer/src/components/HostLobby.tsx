@@ -40,50 +40,89 @@ export default function HostLobby({
   const joinUrl = `${baseUrl}/play?room=${roomId}`
 
   return (
-    <div className='host__room'>
-      <div className='host__room-header'>
-        <h1>{roomName}</h1>
-      </div>
+    <main className={`host__room ${gameStarted ? 'host__room--game' : ''}`}>
+      <header className='host__room-header'>
+        <div>
+          <span className="eyebrow">Kalėdinis bingo</span>
+          <h1>{roomName}</h1>
+        </div>
+        <span className="host__room-code">Kambarys · {roomId}</span>
+      </header>
 
       {!gameStarted && (
-        <>
-          <QRCodeCanvas value={joinUrl} size={200} />
-          <p>{joinUrl}</p>
-
-          <div className='host__room-buttons'>
-            <button onClick={onStartGame}>Pradėti muzikinį bingo</button>
-            <button onClick={onDelete}>Ištrynti kambarį</button>
+        <section className="lobby-grid">
+          <div className="qr-card">
+            <div className="qr-card__frame">
+              <QRCodeCanvas value={joinUrl} size={210} />
+            </div>
+            <div className="qr-card__copy">
+              <span>Nuskaitykite prisijungimui</span>
+              <strong>{joinUrl}</strong>
+            </div>
           </div>
 
-          <div className="host__joined-players">
+          <div className="lobby-panel">
+            <div className="lobby-panel__header">
+              <div>
+                <span className="eyebrow">Dalyviai</span>
+                <h2>Komandos</h2>
+              </div>
+              <span className="player-count">{players.length}</span>
+            </div>
 
-            <h2>Komandos</h2>
-              {players.map((p) => (
-                <div key={p.id}>
-                  {p.emoji} {p.name}
+            <div className="host__joined-players">
+              {players.length === 0 ? (
+                <div className="empty-state">
+                  Laukiama žaidėjų...
                 </div>
-              ))}
+              ) : (
+                players.map((p) => (
+                  <div className="player-row" key={p.id}>
+                    <span className="player-row__avatar">{p.emoji}</span>
+                    <span className="player-row__name">{p.name}</span>
+                    <span className="player-row__status">Prisijungė</span>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className='host__room-buttons'>
+              <button className="button button--primary" onClick={onStartGame}>
+                Pradėti muzikinį bingo
+              </button>
+              <button className="button button--danger" onClick={onDelete}>
+                Ištrinti kambarį
+              </button>
+            </div>
           </div>
-        </>
+        </section>
       )}
 
       {gameStarted && (
-        <>
-          <div className='host__leaderboard'>
+        <section className="game-stage">
+          <div className="game-stage__title">
+            <span className="eyebrow">Gyvas rezultatas</span>
             <h2>Bingo lentelė</h2>
-            {buzzList.map((p, i) => (
-              <div key={p.id}>
-                #{i + 1} — {p.emoji} {p.name}
-              </div>
-            ))}
           </div>
-          <div className='host__leaderboard-btn'>
-            <button onClick={onReset}>Išvalyti rezultatus </button>
+          <div className='host__leaderboard'>
+            {buzzList.length === 0 ? (
+              <div className="leaderboard-empty">Pirmasis šaukimas laukia... 🎄</div>
+            ) : (
+              buzzList.map((p, i) => (
+                <div className={`leaderboard-row ${i === 0 ? 'leaderboard-row--winner' : ''}`} key={p.id}>
+                  <span className="leaderboard-row__rank">#{i + 1}</span>
+                  <span className="leaderboard-row__emoji">{p.emoji}</span>
+                  <span className="leaderboard-row__name">{p.name}</span>
+                  {i === 0 && <span className="leaderboard-row__badge">Lyderis</span>}
+                </div>
+              ))
+            )}
+            <button className="button button--primary host__leaderboard-btn" onClick={onReset}>
+              Išvalyti rezultatus
+            </button>
           </div>
-        </>
+        </section>
       )}
-
-      
 
       <div className="reaction-layer">
         {reactions.map((r) => (
@@ -95,6 +134,6 @@ export default function HostLobby({
           </span>
         ))}
       </div>
-    </div>
+    </main>
   )
 }

@@ -10,16 +10,32 @@ export default function PlayerJoinRoom({
   onJoin,
 }: PlayerJoinRoomProps) {
   return (
-    <div className="player__container">
-      <h1>Komandos informacija</h1>
-      <input
-        type="text"
-        placeholder="Įveskite komandos pavadinimą"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-      />
+    <main className="player__container player-card">
+      <div className="player-card__brand" aria-hidden="true">🎄</div>
+      <div className="player-card__heading">
+        <span className="eyebrow">Prisijungimas</span>
+        <h1>Komandos informacija</h1>
+        <p>Pasirinkite vardą, kuriuo jūsų komanda švęs pergalę.</p>
+      </div>
 
-      <button onClick={() => onJoin(value)}>Prisijungti prie kambario</button>
-    </div>
+      <form
+        className="player-card__form"
+        onSubmit={(event) => {
+          event.preventDefault()
+          onJoin(value)
+        }}
+      >
+        <label htmlFor="player-name">Komandos pavadinimas</label>
+        <input
+          id="player-name"
+          type="text"
+          placeholder="Įveskite komandos pavadinimą"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
+
+        <button type="submit">Prisijungti prie kambario</button>
+      </form>
+    </main>
   )
 }
