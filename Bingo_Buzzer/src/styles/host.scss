@@ -2,31 +2,7 @@
   position: relative;
   min-height: 100vh;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 12% 15%, rgba(215, 173, 99, 0.13), transparent 23rem),
-    radial-gradient(circle at 88% 82%, rgba(168, 50, 62, 0.16), transparent 28rem),
-    #12372a;
-}
-
-.app-shell__glow {
-  position: fixed;
-  width: 18rem;
-  height: 18rem;
-  border: 1px solid rgba(255, 250, 240, 0.08);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.app-shell__glow--one {
-  top: -9rem;
-  right: -7rem;
-  box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.018), 0 0 0 7rem rgba(255, 255, 255, 0.012);
-}
-
-.app-shell__glow--two {
-  bottom: -12rem;
-  left: -8rem;
-  box-shadow: 0 0 0 4rem rgba(255, 255, 255, 0.018), 0 0 0 8rem rgba(255, 255, 255, 0.012);
+  background: linear-gradient(145deg, #1d563f 0%, #154435 46%, #0c302a 100%);
 }
 
 .eyebrow {

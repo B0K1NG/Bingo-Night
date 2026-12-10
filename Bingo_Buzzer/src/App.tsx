@@ -6,8 +6,6 @@ import Snowfall from 'react-snowfall'
 function App() {
   return (
     <div className="app-shell">
-      <div className="app-shell__glow app-shell__glow--one" />
-      <div className="app-shell__glow app-shell__glow--two" />
       <Snowfall
         color="#fffaf0"
         snowflakeCount={90}

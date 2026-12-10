@@ -102,7 +102,7 @@ export default function PlayerPage() {
             disabled={hasBuzzed}
           >
             <span>{hasBuzzed ? 'ŠAUKTA!' : 'BINGO!'}</span>
-            <small>{hasBuzzed ? 'Rezultatai priimti' : 'Paspauskite šviesiai'}</small>
+            <small>{hasBuzzed ? 'Rezultatai priimti' : 'Paspauskite mygtuką'}</small>
           </button>
         </div>
 

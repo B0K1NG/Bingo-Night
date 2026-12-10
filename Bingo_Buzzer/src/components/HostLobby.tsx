@@ -36,7 +36,7 @@ export default function HostLobby({
   onStartGame,
 }: HostLobbyProps) {
 
-  const baseUrl = import.meta.env.VITE_FRONTEND_URL
+  const baseUrl = import.meta.env.VITE_FRONTEND_URL ?? window.location.origin
   const joinUrl = `${baseUrl}/play?room=${roomId}`
 
   return (
