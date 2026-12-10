@@ -1,0 +1,128 @@
+.player {
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    min-height: 100dvh;
+    justify-content: center;
+
+    & h1 {
+      font-size: 24px;
+    }
+  }
+
+  &__title {
+    font-size: 24px;
+    margin: 0;
+  }
+
+  &__buzz {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background-color: #66033C;
+    border-radius: 12px;
+
+    button {
+      width: 240px !important;
+      height: 210px !important;
+      font-weight: 400;
+      font-size: 40px !important;
+      border-radius: 12px;
+      color: #CFEAFF !important;
+      background-color: transparent !important;
+    }
+
+    button:disabled {
+      width: 240px !important;
+      height: 210px !important;
+      font-weight: 400;
+      font-size: 40px !important;
+      border-radius: 12px;
+      color: #66033d44 !important;
+      border: 1px solid #66033C !important;
+    }
+  }
+
+  &__buzz:has(button:disabled) {
+    background-color: transparent;
+  }
+
+  &__status {
+    font-size: 16px;
+    opacity: 0.7;
+  }
+
+  &__reactions {
+    display: flex;
+    max-width: unset;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+
+    button {
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      border-radius: 10px;
+      border: 1px solid #66033C;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .player {
+    &__container {
+      padding: 12px;
+      gap: 16px;
+    }
+
+    &__title {
+      text-align: center;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.3;
+    }
+
+    &__buzz {
+      width: 100%;
+
+      button {
+        width: 100%;
+        max-width: 100%;
+        height: 60px;
+        font-size: 18px;
+      }
+    }
+
+    &__reactions {
+      width: 100%;
+      gap: 8px;
+      display: grid;
+      max-width: 320px;
+      grid-template-columns: repeat(3, 1fr);
+
+      button {
+        flex: 1;
+        height: 44px;
+        font-size: 18px;
+      }
+    }
+
+    &__status {
+      font-size: 16px;
+    }
+  }
+
+  .player__container {
+    input,
+    button {
+      width: 100%;
+      max-width: 100%;
+      height: 40px;
+      font-size: 16px;
+    }
+  }
+}

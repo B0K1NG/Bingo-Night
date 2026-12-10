@@ -1,42 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Athiti:wght@200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #17372a;
+  background: #12372a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
 
 * {
   box-sizing: border-box;
 }
 
+html,
+body,
 #root {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
 }
 
 body {
-  margin: 0;
-  font-family: "Athiti", sans-serif;
-  font-weight: 200;
-  font-style: normal;
-  color: #66033C;
-  background: #CFEAFF;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-h1,
-h2,
-h3 {
-  font-weight: 200;
-  text-transform: uppercase;
+button,
+input {
+  font: inherit;
 }
 
-p,
-h1,
-h2,
-h3 {
-  padding: 0;
-  margin: 0;
+button {
+  cursor: pointer;
 }
 
-input,
-textarea,
-select {
+input {
   font-size: 16px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
